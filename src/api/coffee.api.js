@@ -36,7 +36,9 @@ export const createCoffee = async (coffee) => {
   const response = await fetch(COFFEES_URL, {
     method: "POST",
     headers,
-    body: JSON.stringify(coffee),
+    body: JSON.stringify({
+      data: [coffee],
+    }),
   });
 
   if (!response.ok) {
