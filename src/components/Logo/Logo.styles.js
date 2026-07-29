@@ -2,17 +2,18 @@ import styled from "styled-components";
 import { Link } from "react-router-dom";
 
 export const LogoLink = styled(Link)({
-  color: "#d4a373",
   textDecoration: "none",
 
-  fontSize: "40px",
-  fontWeight: "600",
+  color: "#d4a373",
 
+  fontSize: "36px",
+  fontWeight: "700",
   fontFamily: "Georgia, serif",
+  letterSpacing: "0.5px",
 
-  transition: "color 0.3s ease",
+  transition: "color 0.25s ease",
 
   "&:hover": {
-    color: "#e6b98c",
+    color: "#f5e6d3",
   },
 });

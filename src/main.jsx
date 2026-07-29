@@ -1,11 +1,24 @@
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
 
-import './index.css';
-import App from './App';
+import "./index.css";
+import App from "./App";
 
-createRoot(document.getElementById('root')).render(
+import CoffeeProvider from "./context/CoffeeContext";
+import IngredientProvider from "./context/IngredientContext";
+import CoffeeShopProvider from "./context/CoffeeShopContext";
+import CurrencyProvider from "./context/CurrencyContext";
+
+createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <App />
-  </StrictMode>
+    <CoffeeProvider>
+      <IngredientProvider>
+        <CoffeeShopProvider>
+          <CurrencyProvider>
+            <App />
+          </CurrencyProvider>
+        </CoffeeShopProvider>
+      </IngredientProvider>
+    </CoffeeProvider>
+  </StrictMode>,
 );

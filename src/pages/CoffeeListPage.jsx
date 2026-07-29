@@ -1,5 +1,7 @@
+import CoffeeList from "../components/CoffeeList/CoffeeList";
+
 const CoffeeListPage = () => {
-  return <h1>Coffee List Page</h1>;
+  return <CoffeeList />;
 };
 
 export default CoffeeListPage;

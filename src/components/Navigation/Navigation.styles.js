@@ -9,16 +9,19 @@ export const NavigationContainer = styled("nav")({
 
 export const NavigationLink = styled(NavLink)({
   textDecoration: "none",
-  color: "#ffffff",
+
+  color: "#d4a373",
+
   fontSize: "18px",
-  fontWeight: "500",
-  transition: "color 0.3s ease",
+  fontWeight: "600",
+
+  transition: "color 0.25s ease",
 
   "&:hover": {
-    color: "#d4a373",
+    color: "#f5e6d3",
   },
 
   "&.active": {
-    color: "#d4a373",
+    color: "#f5e6d3",
   },
 });

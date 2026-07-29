@@ -3,26 +3,39 @@ import Button from "../Button/Button";
 import {
   HeroContainer,
   HeroContent,
-  HeroImage,
   HeroTitle,
   HeroDescription,
 } from "./Hero.styles";
 
 const Hero = () => {
+  const handleExploreClick = () => {
+    const coffeeSection = document.getElementById("coffees");
+
+    if (coffeeSection) {
+      coffeeSection.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+  };
+
   return (
     <HeroContainer>
       <HeroContent>
-        <HeroTitle>Crafted Coffee, Perfected Moments</HeroTitle>
+        <HeroTitle>
+          Crafted Coffee,
+          <br />
+          Perfected Moments
+        </HeroTitle>
 
         <HeroDescription>
-          Discover handcrafted coffee made from carefully selected beans, brewed
-          with passion, and served with love.
+          Discover handcrafted coffee,
+          <br />
+          brewed with passion.
         </HeroDescription>
 
-        <Button>Explore Coffees</Button>
+        <Button onClick={handleExploreClick}>Explore Coffees</Button>
       </HeroContent>
-
-      <HeroImage></HeroImage>
     </HeroContainer>
   );
 };

@@ -1,41 +1,45 @@
+import { useContext, useEffect } from "react";
+
 import CoffeeCard from "../CoffeeCard/CoffeeCard";
 
-import { CoffeeListContainer } from "./CoffeeList.styles";
+import { CoffeeContext } from "../../context/CoffeeContext";
+import { IngredientContext } from "../../context/IngredientContext";
+import { CoffeeShopContext } from "../../context/CoffeeShopContext";
 
-const coffeeList = [
-  {
-    id: 1,
-    title: "Brazilian Coffee",
-    country: "Brazil",
-    description:
-      "Rich aroma with smooth chocolate notes and a balanced finish.",
-  },
-  {
-    id: 2,
-    title: "Colombian Coffee",
-    country: "Colombia",
-    description: "Sweet caramel flavor with bright acidity.",
-  },
-  {
-    id: 3,
-    title: "Ethiopian Coffee",
-    country: "Ethiopia",
-    description: "Floral aroma with fruity and citrus notes.",
-  },
-];
+import {
+  CoffeeListSection,
+  CoffeeListTitle,
+  CoffeeListContainer,
+} from "./CoffeeList.styles";
 
 const CoffeeList = () => {
+  const { coffees, fetchCoffees } = useContext(CoffeeContext);
+
+  const { ingredients, fetchIngredients } = useContext(IngredientContext);
+
+  const { calculateCoffeePrice } = useContext(CoffeeShopContext);
+
+  useEffect(() => {
+    fetchCoffees();
+    fetchIngredients();
+  }, []);
+
   return (
-    <CoffeeListContainer>
-      {coffeeList.map((coffee) => (
-        <CoffeeCard
-          key={coffee.id}
-          title={coffee.title}
-          country={coffee.country}
-          description={coffee.description}
-        />
-      ))}
-    </CoffeeListContainer>
+    <CoffeeListSection id="coffees">
+      <CoffeeListTitle>Discover Our Coffee Collection</CoffeeListTitle>
+
+      <CoffeeListContainer>
+        {coffees.map((coffee) => {
+          const defaultIngredients = ingredients.filter((ingredient) =>
+            coffee.data.ingredients.includes(ingredient.id),
+          );
+
+          const price = calculateCoffeePrice(defaultIngredients);
+
+          return <CoffeeCard key={coffee.id} coffee={coffee} price={price} />;
+        })}
+      </CoffeeListContainer>
+    </CoffeeListSection>
   );
 };
 

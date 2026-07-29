@@ -10,6 +10,13 @@ export default defineConfig({
         target: "http://localhost:8080",
         changeOrigin: true,
       },
+
+      "/currency": {
+        target: "https://bankofgeorgia.ge",
+        changeOrigin: true,
+        secure: true,
+        rewrite: (path) => path.replace(/^\/currency/, "/api"),
+      },
     },
   },
 });

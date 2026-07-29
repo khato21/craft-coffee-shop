@@ -1,4 +1,9 @@
+import { useContext } from "react";
+import { useNavigate } from "react-router-dom";
+
 import Button from "../Button/Button";
+
+import { CurrencyContext } from "../../context/CurrencyContext";
 
 import {
   CardContainer,
@@ -7,21 +12,33 @@ import {
   CoffeeTitle,
   CoffeeCountry,
   CoffeeDescription,
+  BottomRow,
+  Price,
 } from "./CoffeeCard.styles";
 
-const CoffeeCard = ({ title, country, description }) => {
+const CoffeeCard = ({ coffee, price }) => {
+  const navigate = useNavigate();
+
+  const { formatPrice } = useContext(CurrencyContext);
+
   return (
     <CardContainer>
-      <CardImage />
+      <CardImage src={coffee.data.image} alt={coffee.data.title} />
 
       <CardContent>
-        <CoffeeTitle>{title}</CoffeeTitle>
+        <CoffeeTitle>{coffee.data.title}</CoffeeTitle>
 
-        <CoffeeCountry>{country}</CoffeeCountry>
+        <CoffeeCountry>{coffee.data.country}</CoffeeCountry>
 
-        <CoffeeDescription>{description}</CoffeeDescription>
+        <CoffeeDescription>{coffee.data.description}</CoffeeDescription>
 
-        <Button>View Details</Button>
+        <BottomRow>
+          <Price>{formatPrice(price)}</Price>
+
+          <Button onClick={() => navigate(`/coffees/${coffee.id}`)}>
+            View Details
+          </Button>
+        </BottomRow>
       </CardContent>
     </CardContainer>
   );
