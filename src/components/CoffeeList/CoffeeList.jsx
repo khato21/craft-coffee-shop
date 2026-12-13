@@ -10,10 +10,11 @@ import {
   CoffeeListSection,
   CoffeeListTitle,
   CoffeeListContainer,
+  StatusMessage,
 } from "./CoffeeList.styles";
 
 const CoffeeList = () => {
-  const { coffees, fetchCoffees } = useContext(CoffeeContext);
+  const { coffees, loading, fetchCoffees } = useContext(CoffeeContext);
 
   const { ingredients, fetchIngredients } = useContext(IngredientContext);
 
@@ -39,6 +40,12 @@ const CoffeeList = () => {
   return (
     <CoffeeListSection id="coffees">
       <CoffeeListTitle>Discover Our Coffee Collection</CoffeeListTitle>
+
+      {loading && <StatusMessage>Loading...</StatusMessage>}
+
+      {!loading && coffees.length === 0 && (
+        <StatusMessage>No coffees yet.</StatusMessage>
+      )}
 
       <CoffeeListContainer>
         {coffees.map((coffee) => {

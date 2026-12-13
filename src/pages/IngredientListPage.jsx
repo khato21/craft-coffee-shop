@@ -8,10 +8,12 @@ import {
   IngredientSection,
   IngredientTitle,
   IngredientGrid,
+  StatusMessage,
 } from "../styles/IngredientList.styles";
 
 const IngredientListPage = () => {
-  const { ingredients, fetchIngredients } = useContext(IngredientContext);
+  const { ingredients, loading, fetchIngredients } =
+    useContext(IngredientContext);
 
   useEffect(() => {
     fetchIngredients();
@@ -21,9 +23,13 @@ const IngredientListPage = () => {
     <IngredientSection>
       <IngredientTitle>Discover Our Ingredients</IngredientTitle>
 
-      {ingredients.length === 0 ? (
-        <p>Loading...</p>
-      ) : (
+      {loading && <StatusMessage>Loading...</StatusMessage>}
+
+      {!loading && ingredients.length === 0 && (
+        <StatusMessage>No ingredients yet.</StatusMessage>
+      )}
+
+      {!loading && ingredients.length > 0 && (
         <IngredientGrid>
           {ingredients.map((ingredient) => (
             <IngredientCard key={ingredient.id} ingredient={ingredient} />

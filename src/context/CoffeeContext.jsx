@@ -11,7 +11,8 @@ export const CoffeeContext = createContext();
 
 const CoffeeProvider = ({ children }) => {
   const [coffees, setCoffees] = useState([]);
-  const [loading, setLoading] = useState(false);
+  // true until the first request finishes, so the page never flashes "empty".
+  const [loading, setLoading] = useState(true);
 
   const fetchCoffees = async () => {
     setLoading(true);
