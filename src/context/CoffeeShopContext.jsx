@@ -9,22 +9,14 @@ const CoffeeShopProvider = ({ children }) => {
   const buyCoffee = (coffee, defaultIngredients) => {
     if (!coffee) return;
 
-    console.log("========== BUY CLICKED ==========");
-    console.log("Coffee:", coffee);
-    console.log("Default Ingredients:", defaultIngredients);
-
     setSelectedCoffeeId(coffee.id);
 
     setCart((prevCart) => {
-      console.log("Previous Cart:", prevCart);
-
       const existingCoffee = prevCart.find(
         (item) => item.coffee.id === coffee.id,
       );
 
       if (existingCoffee) {
-        console.log("Coffee already exists -> increasing quantity");
-
         return prevCart.map((item) =>
           item.coffee.id === coffee.id
             ? {
@@ -34,8 +26,6 @@ const CoffeeShopProvider = ({ children }) => {
             : item,
         );
       }
-
-      console.log("Adding new coffee to cart");
 
       return [
         ...prevCart,
@@ -66,8 +56,9 @@ const CoffeeShopProvider = ({ children }) => {
     setCart([]);
     setSelectedCoffeeId(null);
   };
+  // Returns false when no coffee is selected, so the page can tell the user why.
   const addIngredient = (ingredient) => {
-    if (!selectedCoffeeId) return;
+    if (!selectedCoffeeId) return false;
 
     setCart((prevCart) =>
       prevCart.map((item) => {
@@ -105,6 +96,8 @@ const CoffeeShopProvider = ({ children }) => {
         };
       }),
     );
+
+    return true;
   };
   const removeIngredient = (ingredientId) => {
     if (!selectedCoffeeId) return;
@@ -131,9 +124,6 @@ const CoffeeShopProvider = ({ children }) => {
       }),
     );
   };
-
-  console.log("========== CURRENT CART ==========");
-  console.log(cart);
 
   return (
     <CoffeeShopContext.Provider

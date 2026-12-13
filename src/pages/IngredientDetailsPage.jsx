@@ -6,6 +6,7 @@ import NotFoundMessage from "../components/NotFoundMessage/NotFoundMessage";
 
 import { IngredientContext } from "../context/IngredientContext";
 import { CoffeeShopContext } from "../context/CoffeeShopContext";
+import { ToastContext } from "../context/ToastContext";
 
 const IngredientDetailsPage = () => {
   const { id } = useParams();
@@ -15,6 +16,7 @@ const IngredientDetailsPage = () => {
     useContext(IngredientContext);
 
   const { addIngredient, removeIngredient } = useContext(CoffeeShopContext);
+  const { showToast } = useContext(ToastContext);
 
   useEffect(() => {
     if (ingredients.length === 0) {
@@ -39,7 +41,13 @@ const IngredientDetailsPage = () => {
   }
 
   const handleAdd = () => {
-    addIngredient(ingredient);
+    const added = addIngredient(ingredient);
+
+    if (!added) {
+      showToast(
+        "Ingredients are sold only with a coffee. Please choose a coffee first.",
+      );
+    }
   };
 
   const handleRemove = () => {

@@ -8,6 +8,7 @@ import CoffeeProvider from "./context/CoffeeContext";
 import IngredientProvider from "./context/IngredientContext";
 import CoffeeShopProvider from "./context/CoffeeShopContext";
 import CurrencyProvider from "./context/CurrencyContext";
+import ToastProvider from "./context/ToastContext";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -15,7 +16,9 @@ createRoot(document.getElementById("root")).render(
       <IngredientProvider>
         <CoffeeShopProvider>
           <CurrencyProvider>
-            <App />
+            <ToastProvider>
+              <App />
+            </ToastProvider>
           </CurrencyProvider>
         </CoffeeShopProvider>
       </IngredientProvider>
