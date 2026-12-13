@@ -1,16 +1,37 @@
-# React + Vite
+# Craft Coffee Shop
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The customer-facing shop for Craft Coffee, a Skillwill React course group project. Customers browse coffees and ingredients, build an order with extra ingredients, and see prices in GEL or USD.
 
-Currently, two official plugins are available:
+The admin panel for the same shop: [craft-coffee-admin](https://github.com/khato21/craft-coffee-admin)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Coffee catalog:** list and detail pages for every coffee and its default ingredients.
+- **Ingredients:** list and detail pages; extra ingredients are added to the selected coffee in the cart.
+- **Cart:** quantities per coffee and per extra ingredient, with the total price calculated automatically.
+- **Currency switch (GEL / USD):** prices convert with the current rate from the Bank of Georgia API.
+- **Clear feedback:** a toast message explains that ingredients are sold only with a coffee when no coffee is chosen yet.
+- **Error handling:** "not found" messages for invalid coffee and ingredient IDs.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Architecture
 
-## Expanding the Oxlint configuration
+- **`api/apiClient.js`:** one place for what every request shares: headers, the access token and error handling.
+- **`services/`:** one file per resource (coffees, ingredients, currency); each only describes its own requests.
+- **`context/`:** separate providers for coffees, ingredients, the cart, currency and toasts, so each component does only its own job.
+- **Components:** each in its own folder with a matching `.styles.js` file (styled-components).
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+After reviewer feedback, all API requests were moved out of a single file into this structure, following the Single Responsibility Principle.
+
+## Tech stack
+
+React 19, React Router, Context API, styled-components, lucide-react, Vite, Oxlint.
+
+## Getting started
+
+The app expects the course API running on `http://localhost:8080` (proxied by Vite).
+
+```bash
+npm install
+cp .env.example .env   # then add your VITE_BYPASS_TOKEN
+npm run dev
+```
