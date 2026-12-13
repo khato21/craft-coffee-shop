@@ -1,4 +1,6 @@
 import { useContext } from "react";
+import { useNavigate } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
 
 import Button from "../Button/Button";
 import { CurrencyContext } from "../../context/CurrencyContext";
@@ -14,9 +16,12 @@ import {
   Price,
   BottomRow,
   ButtonsGroup,
+  TopBar,
+  BackLink,
 } from "./IngredientDetailsCard.styles";
 
-const IngredientDetailsCard = ({ ingredient, onAdd, onBack }) => {
+const IngredientDetailsCard = ({ ingredient, onAdd }) => {
+  const navigate = useNavigate();
   const { formatPrice } = useContext(CurrencyContext);
 
   const image =
@@ -25,6 +30,13 @@ const IngredientDetailsCard = ({ ingredient, onAdd, onBack }) => {
 
   return (
     <PageContainer>
+      <TopBar>
+        <BackLink to="/ingredients">
+          <ArrowLeft size={16} aria-hidden="true" />
+          Back to Ingredients
+        </BackLink>
+      </TopBar>
+
       <IngredientName>{ingredient.data.name}</IngredientName>
 
       <Content>
@@ -51,7 +63,8 @@ const IngredientDetailsCard = ({ ingredient, onAdd, onBack }) => {
         <ButtonsGroup>
           <Button onClick={onAdd}>Add</Button>
 
-          <Button onClick={onBack}>Back to Ingredients</Button>
+          {/* Ingredients are sold with a coffee, so the main way back is to coffees */}
+          <Button onClick={() => navigate("/coffees")}>Back to Coffees</Button>
         </ButtonsGroup>
       </BottomRow>
     </PageContainer>

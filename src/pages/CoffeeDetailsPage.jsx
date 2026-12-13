@@ -1,5 +1,6 @@
 import { useContext, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 
 import Button from "../components/Button/Button";
 import NotFoundMessage from "../components/NotFoundMessage/NotFoundMessage";
@@ -8,6 +9,7 @@ import { CoffeeContext } from "../context/CoffeeContext";
 import { IngredientContext } from "../context/IngredientContext";
 import { CoffeeShopContext } from "../context/CoffeeShopContext";
 import { CurrencyContext } from "../context/CurrencyContext";
+import { ToastContext } from "../context/ToastContext";
 
 import {
   PageContainer,
@@ -21,6 +23,8 @@ import {
   BottomSection,
   Price,
   ButtonsGroup,
+  TopBar,
+  TopLink,
 } from "../components/CoffeeDetails/CoffeeDetails.styles";
 
 const CoffeeDetailsPage = () => {
@@ -39,7 +43,10 @@ const CoffeeDetailsPage = () => {
     fetchIngredients,
   } = useContext(IngredientContext);
 
-  const { buyCoffee, calculateCoffeePrice } = useContext(CoffeeShopContext);
+  const { addCoffeeToCart, openCart, calculateCoffeePrice } =
+    useContext(CoffeeShopContext);
+
+  const { showToast } = useContext(ToastContext);
 
   const { formatPrice } = useContext(CurrencyContext);
 
@@ -77,8 +84,27 @@ const CoffeeDetailsPage = () => {
 
   const coffeePrice = calculateCoffeePrice(coffeeIngredients);
 
+  // Nothing is bought here: the coffee goes to the cart, and the toast
+  // confirms it and offers a shortcut to the cart.
+  const handleAddToCart = () => {
+    addCoffeeToCart(coffee, coffeeIngredients);
+
+    showToast(`${coffee.data.title} added to cart.`, {
+      label: "View cart",
+      onClick: openCart,
+    });
+  };
+
   return (
     <PageContainer>
+      {/* Extras are added on the ingredients page, after choosing a coffee */}
+      <TopBar>
+        <TopLink to="/ingredients">
+          Add extra ingredients
+          <ArrowRight size={16} aria-hidden="true" />
+        </TopLink>
+      </TopBar>
+
       <Content>
         <CoffeeImage src={coffee.data.image} alt={coffee.data.title} />
 
@@ -111,9 +137,7 @@ const CoffeeDetailsPage = () => {
         <Price>{formatPrice(coffeePrice)}</Price>
 
         <ButtonsGroup>
-          <Button onClick={() => buyCoffee(coffee, coffeeIngredients)}>
-            Buy
-          </Button>
+          <Button onClick={handleAddToCart}>Add to Cart</Button>
 
           <Button onClick={() => navigate("/coffees")}>Back to Coffees</Button>
         </ButtonsGroup>

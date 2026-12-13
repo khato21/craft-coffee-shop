@@ -22,6 +22,24 @@ export const ToastText = styled("span")({
   lineHeight: 1.4,
 });
 
+export const ActionLink = styled("button")({
+  padding: 0,
+  background: "transparent",
+  border: "none",
+  font: "inherit",
+  fontSize: "16px",
+  fontWeight: "600",
+  color: "#e0b98a",
+  textDecoration: "underline",
+  textUnderlineOffset: "3px",
+  whiteSpace: "nowrap",
+  cursor: "pointer",
+
+  "&:hover": {
+    color: "#f5ece2",
+  },
+});
+
 export const CloseButton = styled("button")({
   display: "flex",
   alignItems: "center",

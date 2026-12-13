@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { Link } from "react-router-dom";
 
 export const PageContainer = styled("section")({
   width: "100%",
@@ -109,4 +110,25 @@ export const ButtonsGroup = styled("div")({
   gap: "20px",
 
   alignItems: "center",
+});
+
+export const TopBar = styled("div")({
+  display: "flex",
+  justifyContent: "flex-end",
+  width: "885px",
+  margin: "0 auto 24px",
+});
+
+export const TopLink = styled(Link)({
+  display: "inline-flex",
+  alignItems: "center",
+  gap: "6px",
+  fontSize: "16px",
+  color: "#5c4033",
+  textDecoration: "underline",
+  textUnderlineOffset: "3px",
+
+  "&:hover": {
+    color: "#2f1b14",
+  },
 });
