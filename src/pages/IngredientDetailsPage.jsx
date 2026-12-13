@@ -15,7 +15,7 @@ const IngredientDetailsPage = () => {
   const { ingredients, loading, fetchIngredients } =
     useContext(IngredientContext);
 
-  const { addIngredient, removeIngredient } = useContext(CoffeeShopContext);
+  const { addIngredient, openCart } = useContext(CoffeeShopContext);
   const { showToast } = useContext(ToastContext);
 
   useEffect(() => {
@@ -41,31 +41,25 @@ const IngredientDetailsPage = () => {
   }
 
   const handleAdd = () => {
-    const added = addIngredient(ingredient);
+    const coffee = addIngredient(ingredient);
 
-    if (!added) {
+    // No coffee in the cart yet -> explain why and lead to the coffees.
+    if (!coffee) {
       showToast(
         "Ingredients are sold only with a coffee. Please choose a coffee first.",
+        { label: "Choose a coffee", onClick: () => navigate("/coffees") },
       );
+      return;
     }
+
+    // Added -> say to WHICH coffee, since the cart may hold several.
+    showToast(`${ingredient.data.name} added to ${coffee.data.title}.`, {
+      label: "View cart",
+      onClick: openCart,
+    });
   };
 
-  const handleRemove = () => {
-    removeIngredient(ingredient.id);
-  };
-
-  const handleBack = () => {
-    navigate("/ingredients");
-  };
-
-  return (
-    <IngredientDetailsCard
-      ingredient={ingredient}
-      onAdd={handleAdd}
-      onRemove={handleRemove}
-      onBack={handleBack}
-    />
-  );
+  return <IngredientDetailsCard ingredient={ingredient} onAdd={handleAdd} />;
 };
 
 export default IngredientDetailsPage;

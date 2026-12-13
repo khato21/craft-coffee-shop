@@ -4,27 +4,34 @@ import Toast from "../components/Toast/Toast";
 
 export const ToastContext = createContext();
 
-const TOAST_DURATION = 3000;
+const TOAST_DURATION = 5000;
 
 const ToastProvider = ({ children }) => {
-  const [message, setMessage] = useState(null);
+  const [toast, setToast] = useState(null);
   const timerRef = useRef(null);
 
   const hideToast = useCallback(() => {
     clearTimeout(timerRef.current);
-    setMessage(null);
+    setToast(null);
   }, []);
 
-  const showToast = useCallback((text) => {
+  // action (optional): { label, onClick } shown as a link inside the toast.
+  const showToast = useCallback((message, action = null) => {
     clearTimeout(timerRef.current);
-    setMessage(text);
-    timerRef.current = setTimeout(() => setMessage(null), TOAST_DURATION);
+    setToast({ message, action });
+    timerRef.current = setTimeout(() => setToast(null), TOAST_DURATION);
   }, []);
 
   return (
     <ToastContext.Provider value={{ showToast }}>
       {children}
-      {message && <Toast message={message} onClose={hideToast} />}
+      {toast && (
+        <Toast
+          message={toast.message}
+          action={toast.action}
+          onClose={hideToast}
+        />
+      )}
     </ToastContext.Provider>
   );
 };
