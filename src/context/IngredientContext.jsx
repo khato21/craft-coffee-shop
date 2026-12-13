@@ -9,7 +9,8 @@ export const IngredientContext = createContext();
 
 const IngredientProvider = ({ children }) => {
   const [ingredients, setIngredients] = useState([]);
-  const [loading, setLoading] = useState(false);
+  // true until the first request finishes, so the page never flashes "empty".
+  const [loading, setLoading] = useState(true);
 
   const fetchIngredients = async () => {
     setLoading(true);

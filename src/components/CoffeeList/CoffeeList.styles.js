@@ -29,3 +29,13 @@ export const CoffeeListContainer = styled("div")({
 
   justifyContent: "center",
 });
+
+export const StatusMessage = styled("p")({
+  margin: "0",
+
+  textAlign: "center",
+
+  fontSize: "20px",
+
+  color: "#5c4033",
+});
