@@ -19,10 +19,22 @@ const CoffeeList = () => {
 
   const { calculateCoffeePrice } = useContext(CoffeeShopContext);
 
+  // On /coffees only the coffees request is sent: the admin saves each
+  // coffee's totalPrice. Ingredients are loaded only for older coffees
+  // that were saved before totalPrice existed.
   useEffect(() => {
     fetchCoffees();
-    fetchIngredients();
   }, []);
+
+  const needsIngredients = coffees.some(
+    (coffee) => coffee.data.totalPrice == null,
+  );
+
+  useEffect(() => {
+    if (needsIngredients && ingredients.length === 0) {
+      fetchIngredients();
+    }
+  }, [needsIngredients]);
 
   return (
     <CoffeeListSection id="coffees">
@@ -30,11 +42,13 @@ const CoffeeList = () => {
 
       <CoffeeListContainer>
         {coffees.map((coffee) => {
-          const defaultIngredients = ingredients.filter((ingredient) =>
-            coffee.data.ingredients.includes(ingredient.id),
-          );
-
-          const price = calculateCoffeePrice(defaultIngredients);
+          const price =
+            coffee.data.totalPrice ??
+            calculateCoffeePrice(
+              ingredients.filter((ingredient) =>
+                coffee.data.ingredients.includes(ingredient.id),
+              ),
+            );
 
           return <CoffeeCard key={coffee.id} coffee={coffee} price={price} />;
         })}
